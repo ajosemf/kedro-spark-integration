@@ -1,0 +1,5 @@
+kedro==0.19.6
+kedro-datasets[pandas]==1.6.0
+pandas
+pyspark==3.5.0
+numpy>=1.24,<2

@@ -1,0 +1,7 @@
+source:
+  type: pandas.CSVDataSet
+  filepath: data/input.csv
+
+sink:
+  type: pandas.CSVDataSet
+  filepath: data/output.csv
