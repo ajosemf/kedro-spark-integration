@@ -1,5 +1,16 @@
 FROM python:3.10-slim
 
+
+RUN apt-get update && apt-get install -y \
+    default-jdk \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java)))) && \
+    echo "export JAVA_HOME=$JAVA_HOME" >> /etc/profile && \
+    echo "JAVA_HOME=$JAVA_HOME" >> /etc/environment && \
+    echo "PATH=$JAVA_HOME/bin:$PATH" >> /etc/environment
+
 WORKDIR /app
 
 COPY requirements.txt .

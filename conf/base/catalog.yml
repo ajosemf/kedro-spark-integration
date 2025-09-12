@@ -1,7 +1,24 @@
+# source:
+#   type: pandas.CSVDataSet
+#   filepath: data/input.csv
+
+# sink:
+#   type: pandas.CSVDataSet
+#   filepath: data/output.csv
+
+
 source:
-  type: pandas.CSVDataSet
-  filepath: data/input.csv
+  type: spark.SparkDataSet
+  filepath: /app/data/input.csv
+  file_format: csv
+  load_args:
+    header: true
+    inferSchema: true
 
 sink:
-  type: pandas.CSVDataSet
-  filepath: data/output.csv
+  type: spark.SparkDataSet
+  filepath: /app/data/output
+  file_format: csv
+  save_args:
+    header: true
+    mode: overwrite

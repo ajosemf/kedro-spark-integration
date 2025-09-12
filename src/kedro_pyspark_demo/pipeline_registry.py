@@ -11,6 +11,6 @@ def register_pipelines() -> dict[str, Pipeline]:
     pipeline = create_pipeline()
 
     return {
-        "__default__": pipeline,  # usado quando chamamos session.run() sem nome
-        "main": pipeline,         # você pode dar um nome explícito também
+        "__default__": pipeline,  # usado ao executar session.run() sem nome
+        "main": pipeline,         # nome explícito
     }
