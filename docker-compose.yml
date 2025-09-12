@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   spark-master:
     image: bitnami/spark:3.5.0
@@ -36,6 +34,9 @@ services:
       - spark-worker-1
       - spark-worker-2
     volumes:
+      - ./src/kedro_pyspark_demo:/app/kedro_pyspark_demo
+      - ./conf:/app/conf
       - ./data:/app/data
     environment:
       - PYSPARK_MASTER=spark://spark-master:7077
+    command: python -m kedro_pyspark_demo.run
