@@ -7,6 +7,8 @@ services:
     ports:
       - "7077:7077"
       - "8080:8080"
+    volumes:
+      - ./conda_env:/tmp/conda_env
 
   spark-worker-1:
     image: bitnami/spark:3.5.0
@@ -16,6 +18,8 @@ services:
       - SPARK_MASTER_URL=spark://spark-master:7077
     depends_on:
       - spark-master
+    volumes:
+      - ./conda_env:/tmp/conda_env
 
   spark-worker-2:
     image: bitnami/spark:3.5.0
@@ -25,6 +29,8 @@ services:
       - SPARK_MASTER_URL=spark://spark-master:7077
     depends_on:
       - spark-master
+    volumes:
+      - ./conda_env:/tmp/conda_env
 
   kedro:
     build: .
@@ -37,6 +43,7 @@ services:
       - ./src/kedro_pyspark_demo:/app/kedro_pyspark_demo
       - ./conf:/app/conf
       - ./data:/app/data
+      - ./conda_env:/tmp/conda_env
     environment:
       - PYSPARK_MASTER=spark://spark-master:7077
     command: python -m kedro_pyspark_demo.run

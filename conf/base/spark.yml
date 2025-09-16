@@ -1,0 +1,3 @@
+spark.archives: /tmp/conda_env/env.tar.gz#env
+spark.pyspark.python: ./env/bin/python
+spark.pyspark.driver.python: ./env/bin/python
